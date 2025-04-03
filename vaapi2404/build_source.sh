@@ -355,6 +355,7 @@ build_ffmpeg() {
         --enable-small \
         --enable-vaapi \
         --enable-version3 \
+        --enable-avisynth \
         --extra-cflags="-I${PREFIX}/include -I/usr/include/x86_64-linux-gnu" \
         --extra-ldflags="-L${PREFIX}/lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib" \
         --extra-ldflags=-L/opt/ffmpeg/lib/x86_64-linux-gnu \
