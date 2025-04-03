@@ -201,7 +201,7 @@ RUN cd /tmp/workdir && \
     ##l-smashのインストール
     mv /tmp/workdir/l-smash . && \
     cd l-smash && \
-    ./configure --prefix="${PREFIX}" --enable-shared && \
+    ./configure --enable-shared && \
     make && \
     make install && \
     ldconfig
