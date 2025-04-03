@@ -10,12 +10,7 @@ FROM       ubuntu:24.04 AS builder
 
 WORKDIR     /tmp/workdir
 
-COPY generate-source-of-truth-ffmpeg-versions.py /tmp/workdir
-COPY download_tarballs.sh /tmp/workdir
-COPY build_source.sh /tmp/workdir
-COPY install_ffmpeg.sh /tmp/workdir
-COPY AviSynthPlus /tmp/workdir
-
+COPY . /tmp/workdir
 
 ENV FFMPEG_VERSION=6.1.2
 
@@ -157,6 +152,7 @@ RUN      buildDeps="autoconf \
                     openssl \
                     libssl-dev \
                     expat \
+                    checkinstall \
                     libgomp1" && \
         apt-get -yqq update && \
         apt-get install -yq --no-install-recommends ${buildDeps}
@@ -178,7 +174,9 @@ RUN \
 
 RUN cd /tmp/workdir/AviSynthPlus && mkdir avisynth-build && cd avisynth-build && \
     cmake ../ -G Ninja && \
+    ninja && \
     checkinstall --pkgname=avisynth --pkgversion="$(grep -r Version avs_core/avisynth.pc | cut -f2 -d " ")-$(date --rfc-3339=date |sed 's/-//g')-git" --backup=no --deldoc=yes --delspec=yes --deldesc=yes --strip=yes --stripso=yes --addso=yes --fstrans=no --default ninja install
+
 # Note: pass '--library-list lib1,lib2,lib3 for more control.
 #       Here we have 3 libs that we have to build from source
 RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list kvazaar,libvmaf
