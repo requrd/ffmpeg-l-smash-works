@@ -172,6 +172,7 @@ RUN \
         echo "Adding g++ for VMAF build" && \
         apt-get install -yq g++
 
+# add Avisynth+
 RUN cd /tmp/workdir/AviSynthPlus && mkdir avisynth-build && cd avisynth-build && \
     cmake ../ -G Ninja && \
     ninja && \
@@ -192,7 +193,28 @@ RUN /tmp/workdir/build_source.sh
 ## to keep the build going even if one of the steps fails
 RUN /tmp/workdir/install_ffmpeg.sh
 
+# add l-smash
+RUN cd /tmp/workdir && \
+    cd obuparse && \
+    PREFIX=/usr/local make && \
+    PREFIX=/usr/local make install && \
+    ##l-smashのインストール
+    mv /tmp/workdir/l-smash . && \
+    cd l-smash && \
+    ./configure --prefix="${PREFIX}" --enable-shared && \
+    make && \
+    make install && \
+    ldconfig
 
+# add L-SMASH-WORKS
+RUN cd /tmp/workdir && \
+    git clone --depth 1 -b 1170.0.0.0 https://github.com/HomeOfAviSynthPlusEvolution/L-SMASH-Works.git && \
+    cd L-SMASH-Works/AviSynth && \
+    LDFLAGS="-Wl,-Bsymbolic" meson build && \
+    cd build && \
+    ninja -v && \
+    ninja install && \
+    ldconfig
 
 # Stage 2: Final Image ( shrink the size back down )
 FROM ubuntu:24.04 AS runtime
