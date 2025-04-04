@@ -225,7 +225,7 @@ COPY --from=builder /usr/bin/fc-* /usr/bin/
 
 # Copy rest of the content
 COPY --from=builder /usr/local /usr/local/
-
+RUN apt-get update && apt-get install -y intel-media-va-driver-non-free
 LABEL       org.opencontainers.image.authors="julien@rottenberg.info" \
             org.opencontainers.image.source=https://github.com/jrottenberg/ffmpeg
 
