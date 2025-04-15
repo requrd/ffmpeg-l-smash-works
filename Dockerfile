@@ -12,7 +12,8 @@ WORKDIR     /tmp/workdir
 
 COPY . /tmp/workdir
 
-ENV FFMPEG_VERSION=6.1.2
+ENV FFMPEG_VERSION=6.1.2 \
+    LSMASHSOURCE_VERSION=20230430
 
 ## opencore-amr - https://sourceforge.net/projects/opencore-amr/
 ##         x264 - http://www.videolan.org/developers/x264.html
@@ -208,7 +209,7 @@ RUN cd /tmp/workdir && \
 
 # add L-SMASH-WORKS
 RUN cd /tmp/workdir && \
-    git clone --depth 1 -b 1170.0.0.0 https://github.com/HomeOfAviSynthPlusEvolution/L-SMASH-Works.git && \
+    git clone --depth 1 -b ${LSMASHSOURCE_VERSION} https://github.com/HomeOfAviSynthPlusEvolution/L-SMASH-Works.git && \
     cd L-SMASH-Works/AviSynth && \
     LDFLAGS="-Wl,-Bsymbolic" meson build && \
     cd build && \
