@@ -13,7 +13,7 @@ WORKDIR     /tmp/workdir
 COPY . /tmp/workdir
 
 ENV FFMPEG_VERSION=6.1.2 \
-    LSMASHSOURCE_VERSION=1194.0.0.0
+    LSMASHSOURCE_VERSION=1170.0.0.0
 
 ## opencore-amr - https://sourceforge.net/projects/opencore-amr/
 ##         x264 - http://www.videolan.org/developers/x264.html
