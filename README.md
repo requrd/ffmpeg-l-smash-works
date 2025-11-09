@@ -1,10 +1,9 @@
 # ffmpeg-l-smash-works
-- https://github.com/tobitti0/Docker-AviSynthplus と https://www.thun-techblog.com/index.php/blog/linux_amd64_join_logo_scp_env_setup/ を参考に作成した。
-- ベースは、https://github.com/jrottenberg/ffmpeg を利用している。
+[本家](git@github.com:tobitti0/Docker-AviSynthplus.git) をvaapiを有効にした。
+[ここ](https://komone-life.com/2021/03/14/epgstation-v2-vaapi/)によると、intelのドライバが必要らしいので、[大元](https://github.com/jrottenberg/ffmpeg/blob/main/docker-images/8.0/vaapi2404/Dockerfile)を参考に、ドライバをインストールした。
 
 ## build
 ```
-$ git submodule update --init --recursive
-$ docker build . -t requrd/ffmpeg-l-smash-works:vaapi-6.1.2
+$ docker build . -t requrd/ffmpeg-l-smash-works:vaapi-8.0
 ```
 
