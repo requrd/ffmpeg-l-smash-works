@@ -369,6 +369,7 @@ build_ffmpeg() {
         --enable-openssl \
         --enable-shared \
         --enable-small \
+        --enable-vaapi \
         --enable-version3 \
         --enable-whisper \
         --extra-cflags="-I${PREFIX}/include -I/usr/include/x86_64-linux-gnu" \
