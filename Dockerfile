@@ -12,8 +12,8 @@ WORKDIR     /tmp/workdir
 
 COPY . /tmp/workdir
 
-ENV FFMPEG_VERSION=6.1.2 \
-    LSMASHSOURCE_VERSION=1170.0.0.0
+ENV FFMPEG_VERSION=8.0 \
+    LSMASHSOURCE_VERSION=1266.0.0.0
 
 ## opencore-amr - https://sourceforge.net/projects/opencore-amr/
 ##         x264 - http://www.videolan.org/developers/x264.html
@@ -163,9 +163,9 @@ RUN \
         apt-get install -yq --no-install-recommends ${OPENCORE_PKGS} ${X264_PKGS} ${X265_PKGS} ${OGG_PKGS} ${OPUS_PKGS} ${VORBIS_PKGS} ${VPX_PKGS} ${WEBP_PKGS} ${MP3LAME_PKGS} ${XVIDCORE_PKGS} ${FDKAAC_PKGS} ${OPENJP_PKGS} ${FREETYPE_PKGS} ${VIDSTAB_PKGS} ${FRIBIDI_PKGS} ${FONTCONFIG_PKGS} ${LIBASS_PKGS} ${AOM_PKGS} ${SVTAV1_PKGS} ${DAV1D_PKGS} ${XORG_MACROS_PKGS} ${XPROTO_PKGS} ${XAU_PKGS} ${PTHREADS_STUBS_PKGS} ${XML2_PKGS} ${BLURAY_PKGS} ${ZMQ_PKGS} ${PNG_PKGS} ${ARIBB24_PKGS} ${ZIMG_PKGS} ${THEORA_PKGS} ${SRT_PKGS} ${LIBDRM_PKGS}
 
 RUN \
-	apt-get install -y --no-install-recommends libva-drm2 libva2 i965-va-driver
+        apt-get install -y --no-install-recommends libva-drm2 libva2 i965-va-driver
 
-        # apt install libdrm-dev
+# apt install libdrm-dev
 
 ## libvmaf https://github.com/Netflix/vmaf
 ## https://github.com/Netflix/vmaf/issues/788#issuecomment-756098059
@@ -181,11 +181,11 @@ RUN cd /tmp/workdir/AviSynthPlus && mkdir avisynth-build && cd avisynth-build &&
 
 # Note: pass '--library-list lib1,lib2,lib3 for more control.
 #       Here we have 3 libs that we have to build from source
-RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list kvazaar,libvmaf
+RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list kvazaar,libvmaf,whisper
 RUN /tmp/workdir/download_tarballs.sh
 RUN /tmp/workdir/build_source.sh
 
-RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list ffmpeg-6.1
+RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list ffmpeg-8.0
 RUN /tmp/workdir/download_tarballs.sh
 RUN /tmp/workdir/build_source.sh
 
@@ -196,6 +196,10 @@ RUN /tmp/workdir/install_ffmpeg.sh
 
 # add l-smash
 RUN cd /tmp/workdir && \
+    cd xxHash && \
+    PREFIX=/usr/local make && \
+    PREFIX=/usr/local make install && \
+    cd /tmp/workdir && \
     cd obuparse && \
     PREFIX=/usr/local make && \
     PREFIX=/usr/local make install && \
