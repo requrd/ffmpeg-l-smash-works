@@ -5,6 +5,6 @@
 ## build
 ```
 $ git submodule update --init --recursive
-$ docker build . -t requrd/ffmpeg-l-smash-works:vaapi-6.1.2
+$ docker build . -t requrd/ffmpeg-l-smash-works:vaapi-8.0
 ```
 
