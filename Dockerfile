@@ -196,6 +196,10 @@ RUN /tmp/workdir/install_ffmpeg.sh
 
 # add l-smash
 RUN cd /tmp/workdir && \
+    cd xxHash && \
+    PREFIX=/usr/local make && \
+    PREFIX=/usr/local make install && \
+    cd /tmp/workdir && \
     cd obuparse && \
     PREFIX=/usr/local make && \
     PREFIX=/usr/local make install && \

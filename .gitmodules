@@ -7,3 +7,6 @@
 [submodule "l-smash"]
 	path = l-smash
 	url = https://github.com/vimeo/l-smash.git
+[submodule "xxHash"]
+	path = xxHash
+	url = git@github.com:Cyan4973/xxHash.git
