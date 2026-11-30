@@ -12,8 +12,8 @@ WORKDIR     /tmp/workdir
 
 COPY . /tmp/workdir
 
-ENV FFMPEG_VERSION=8.0 \
-    LSMASHSOURCE_VERSION=1266.0.0.0
+ENV FFMPEG_VERSION=8.1 \
+    LSMASHSOURCE_VERSION=e5684fc9e1d9f9fa5c3fbcc2caf819f9c10c6856
 
 ## opencore-amr - https://sourceforge.net/projects/opencore-amr/
 ##         x264 - http://www.videolan.org/developers/x264.html
@@ -175,7 +175,7 @@ RUN \
 
 # add Avisynth+
 RUN cd /tmp/workdir/AviSynthPlus && mkdir avisynth-build && cd avisynth-build && \
-    cmake ../ -G Ninja && \
+    cmake ../ -G Ninja -DCMAKE_BUILD_TYPE=Release && \
     ninja && \
     checkinstall --pkgname=avisynth --pkgversion="$(grep -r Version avs_core/avisynth.pc | cut -f2 -d " ")-$(date --rfc-3339=date |sed 's/-//g')-git" --backup=no --deldoc=yes --delspec=yes --deldesc=yes --strip=yes --stripso=yes --addso=yes --fstrans=no --default ninja install
 
@@ -185,7 +185,7 @@ RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list kvaz
 RUN /tmp/workdir/download_tarballs.sh
 RUN /tmp/workdir/build_source.sh
 
-RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list ffmpeg-8.0
+RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list ffmpeg-8.1
 RUN /tmp/workdir/download_tarballs.sh
 RUN /tmp/workdir/build_source.sh
 
@@ -213,8 +213,11 @@ RUN cd /tmp/workdir && \
 
 # add L-SMASH-WORKS
 RUN cd /tmp/workdir && \
-    git clone --depth 1 -b ${LSMASHSOURCE_VERSION} https://github.com/HomeOfAviSynthPlusEvolution/L-SMASH-Works.git && \
-    cd L-SMASH-Works/AviSynth && \
+    git init L-SMASH-Works && cd L-SMASH-Works && \
+    git remote add origin https://github.com/Mr-Ojii/L-SMASH-Works.git && \
+    git fetch --depth 1 origin ${LSMASHSOURCE_VERSION} && \
+    git checkout FETCH_HEAD && \
+    cd AviSynth && \
     LDFLAGS="-Wl,-Bsymbolic" meson build && \
     cd build && \
     ninja -v && \
