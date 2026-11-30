@@ -175,7 +175,7 @@ RUN \
 
 # add Avisynth+
 RUN cd /tmp/workdir/AviSynthPlus && mkdir avisynth-build && cd avisynth-build && \
-    cmake ../ -G Ninja && \
+    cmake ../ -G Ninja -DCMAKE_BUILD_TYPE=Release && \
     ninja && \
     checkinstall --pkgname=avisynth --pkgversion="$(grep -r Version avs_core/avisynth.pc | cut -f2 -d " ")-$(date --rfc-3339=date |sed 's/-//g')-git" --backup=no --deldoc=yes --delspec=yes --deldesc=yes --strip=yes --stripso=yes --addso=yes --fstrans=no --default ninja install
 
