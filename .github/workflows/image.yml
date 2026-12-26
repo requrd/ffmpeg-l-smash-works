@@ -24,10 +24,12 @@ jobs:
       contents: read
       packages: write
     steps:
+      # AviSynth+ がビルド中に Git のタグから版を調べるので、履歴とタグもすべて取る
       - name: Checkout
         uses: actions/checkout@v7
         with:
           submodules: recursive
+          fetch-depth: 0
 
       # タグは vaapi-<ffmpeg の版>
       - name: Tag
