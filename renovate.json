@@ -1,12 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "CI の Actions とスキャンの Trivy を更新する。Dockerfile の ubuntu:24.04 は、毎月のビルドが最新を取り込むので対象にしない",
+  "description": "Dockerfile の ubuntu:24.04、CI の Actions、スキャンの Trivy を更新する",
   "extends": [
     "config:recommended"
   ],
   "mode": "full",
   "timezone": "Asia/Tokyo",
   "enabledManagers": [
+    "dockerfile",
     "github-actions",
     "custom.regex"
   ],
@@ -21,6 +22,25 @@
         "TRIVY: (?<depName>[^:\\s]+):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[0-9a-f]+)"
       ],
       "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "ubuntu:24.04 のビルドし直し (digest) は、毎月 1 日に PR を作り、PR の CI (ビルド・スキャン・動作の確認) が通れば自動でマージする。マージするたびに cmcut もビルドし直され、EPGStation が再起動するので、月 1 回にまとめる",
+      "matchManagers": [
+        "dockerfile"
+      ],
+      "matchPackageNames": [
+        "ubuntu"
+      ],
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "schedule": [
+        "* * 1 * *"
+      ],
+      "automerge": true,
+      "platformAutomerge": false
     }
   ]
 }
