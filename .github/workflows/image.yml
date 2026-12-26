@@ -2,14 +2,13 @@ name: Image
 
 # cmcut の土台のイメージをビルドし、Trivy で調べて動作を確かめてから、GHCR (ghcr.io/requrd/ffmpeg-l-smash-works) に送る。
 # - PR: ビルド・スキャン・動作の確認まで (送らない)
-# - main へのマージ・手動・毎月 1 日 10:00 (JST): 送る。Ubuntu のパッケージの修正は、毎月のビルドで取り込む
+# - main へのマージ・手動: 送る。毎月 1 日に、Renovate が ubuntu:24.04 の更新の PR を作り、自動でマージする (renovate.json)。
+#   そのビルドで、Ubuntu のパッケージの修正も取り込む
 # 同じタグで送り直すと、cmcut の Renovate がダイジェストの変化に気づき、cmcut をビルドし直す (EPGStation が再起動する)
 on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    - cron: "0 1 1 * *"
   workflow_dispatch:
 
 env:
@@ -36,7 +35,7 @@ jobs:
         id: tag
         run: echo "tag=vaapi-$(sed -n 's/.*FFMPEG_VERSION=\([0-9.]*\).*/\1/p' Dockerfile | head -1)" >> "$GITHUB_OUTPUT"
 
-      # キャッシュを使わず、ubuntu:24.04 とパッケージの最新を取り込む
+      # キャッシュを使わず、パッケージの最新を取り込む
       - name: Build
         run: |
           docker build --pull --no-cache --target builder --tag builder .
